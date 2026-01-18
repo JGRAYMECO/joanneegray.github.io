@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joanne E. Gray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --text: #e8e8e8;
+            --accent: #00ff88;
+            --muted: #888888;
+            --border: #222222;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-left {
+            font-size: 0.9rem;
+            letter-spacing: -0.01em;
+            font-weight: 500;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 0 4rem;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .title-accent {
+            color: var(--accent);
+            display: block;
+        }
+
+        .tagline {
+            font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+            max-width: 800px;
+            color: var(--muted);
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            line-height: 1.4;
+            margin-bottom: 3rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        section {
+            padding: 6rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .split-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .book-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .book-cover {
+            position: sticky;
+            top: 8rem;
+            width: 100%;
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .book-cover:hover img {
+            transform: scale(1.02);
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .book-meta {
+            color: var(--accent);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .book-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .book-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .book-text em {
+            font-style: italic;
+            color: var(--text);
+        }
+
+        footer {
+            padding: 4rem 0 3rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .split-content,
+            .book-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .book-cover {
+                position: static;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .nav {
+                padding: 1rem;
+            }
+
+            .nav-right {
+                gap: 1rem;
+            }
+
+            .nav a {
+                font-size: 0.75rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection color */
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-left">Joanne E. Gray</div>
+        <div class="nav-right">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="research.html">Research</a>
+            <a href="media.html">Media</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <h1>
+                The digital world
+                <span class="title-accent">is complex.</span>
+                I can help you
+                <span class="title-accent">make sense of it.</span>
+            </h1>
+            <p class="tagline">
+                As a digital technology researcher, communicator and educator, I empower individuals, organisations and communities to understand and navigate the complex and rapidly changing technologies reshaping modern life.
+            </p>
+        </section>
+
+        <section id="about">
+            <div class="split-content">
+                <div>
+                    <div class="section-label">What I do</div>
+                </div>
+                <div>
+                    <p class="intro-text">I excel at making complex systems easy to understand—everything from social media and algorithms to artificial intelligence, virtual reality and robotics.</p>
+                    
+                    <p class="intro-text">Through research, consulting, training or public speaking, I can work with you to enhance digital knowledge and capabilities, for informed leadership, cultures of trust and resilient communities.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="book">
+            <div class="section-label">New Book</div>
+            <div class="book-container">
+                <div class="book-cover">
+                    <img src="big-tech-cover.jpg" alt="Big Tech Dynasties">
+                </div>
+                <div>
+                    <h2>Big Tech Dynasties</h2>
+                    <div class="book-meta">Forthcoming 2026 · Bloomsbury</div>
+                    
+                    <div class="book-text">
+                        <p>My forthcoming book, <em>Big Tech Dynasties</em>, offers a new way of understanding the power of Apple, Amazon, Google, Meta, and Microsoft.</p>
+                        
+                        <p>The book argues that while each company may be a product of platform capitalism, they are also historically familiar. Big Tech is familiar, because it is dynastic. And because it is dynastic, Big Tech is inherently undemocratic.</p>
+                        
+                        <p><em>Big Tech Dynasties</em> explains how we arrived at this moment and the threat to democracy posed by concentrated private power.</p>
+                        
+                        <p>The book also explains how democracies are beginning—unevenly and imperfectly—to push back, drawing particular attention to Australia's emergence as an unlikely leader in democratic oversight of Big Tech.</p>
+                        
+                        <p>The book warns, however, that so long as we are dependent on private companies for critical social and economic infrastructure, these efforts will be constrained.</p>
+                        
+                        <p>Building on this work, my current research focuses on the problem of Big Tech dependence and how democratic institutions can reclaim authority and build capacity for democratic governance of the digital world.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="mailto:jo@jegray.com.au">Email</a>
+                    <a href="https://twitter.com/jograycy7">Twitter</a>
+                    <a href="https://www.linkedin.com/in/jograycy7/">LinkedIn</a>
+                    <a href="https://scholar.google.com.au/citations?user=UfW7GFQAAAAJ&hl=en">Scholar</a>
+                    <a href="https://medium.com/@jograycy7">Medium</a>
+                </div>
+                <div class="copyright">© 2026 Joanne E. Gray</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

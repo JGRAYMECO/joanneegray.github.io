@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media — Joanne E. Gray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --text: #e8e8e8;
+            --accent: #00ff88;
+            --muted: #888888;
+            --border: #222222;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-left {
+            font-size: 0.9rem;
+            letter-spacing: -0.01em;
+            font-weight: 500;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            padding: 10rem 0 4rem;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        .intro {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+        }
+
+        .content {
+            padding: 2rem 0 4rem;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin: 4rem 0 2rem;
+            color: var(--text);
+        }
+
+        h2:first-of-type {
+            margin-top: 2rem;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 4rem;
+        }
+
+        .expertise-item {
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            font-size: 1.05rem;
+            color: var(--muted);
+            transition: border-color 0.2s;
+        }
+
+        .expertise-item:hover {
+            border-color: var(--accent);
+        }
+
+        .media-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .media-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .media-item:last-child {
+            border-bottom: none;
+        }
+
+        .media-source {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .media-title {
+            font-size: 1.15rem;
+            color: var(--text);
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .media-title a {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            transition: border-color 0.2s;
+        }
+
+        .media-title a:hover {
+            border-color: var(--accent);
+        }
+
+        .contact-cta {
+            margin: 4rem 0;
+            padding: 3rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .contact-cta h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .contact-cta p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--muted);
+        }
+
+        .contact-cta a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+
+        .contact-cta a:hover {
+            opacity: 0.7;
+        }
+
+        footer {
+            padding: 4rem 0 3rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav {
+                padding: 1rem;
+            }
+
+            .nav-right {
+                gap: 1rem;
+            }
+
+            .nav a {
+                font-size: 0.75rem;
+            }
+
+            .page-header {
+                padding: 8rem 0 3rem;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-cta {
+                padding: 2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-left">Joanne E. Gray</div>
+        <div class="nav-right">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="research.html">Research</a>
+            <a href="media.html" class="active">Media</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Media</h1>
+            <p class="intro">I am a regular commentator in Australian and international media on digital technologies, platform governance, artificial intelligence, and online harms.</p>
+            <p class="intro">My media work draws directly on academic research and policy expertise, with a focus on explaining complex issues clearly and accurately for public audiences.</p>
+        </div>
+
+        <div class="content">
+            <h2>Areas of expertise</h2>
+            <div class="expertise-grid">
+                <div class="expertise-item">Social media platforms and regulation</div>
+                <div class="expertise-item">Artificial intelligence and automated systems</div>
+                <div class="expertise-item">Online harms, misinformation, and conspiracy cultures</div>
+                <div class="expertise-item">Platforms and the digital economy</div>
+                <div class="expertise-item">Digital safety, young people, and social media</div>
+                <div class="expertise-item">Governance of emerging technologies, including AR/VR, robotics, and AI</div>
+            </div>
+
+            <h2>Selected media appearances</h2>
+            <ul class="media-list">
+                <li class="media-item">
+                    <div class="media-source">BBC "The Inquiry"</div>
+                    <div class="media-title">Is time up for TikTok in the US?</div>
+                </li>
+                
+                <li class="media-item">
+                    <div class="media-source">Pedestrian</div>
+                    <div class="media-title">What Happened To Stan Twitter? How Online Fandoms Are Thriving Despite Elon Musk</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">Channel 10 "The Project"</div>
+                    <div class="media-title">Growing Concerns Over Rise Of Unhealthy 'SkinnyTok' Videos</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">The Guardian</div>
+                    <div class="media-title">Anti-smart cities Libertarians score local council election wins after NSW Liberals' nomination debacle</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">Mamamia</div>
+                    <div class="media-title">The whole world watched Trump avoid assassination. The conspiracy theories have already started.</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">CNN Business</div>
+                    <div class="media-title">Australia drops legal fight against X over church stabbing video</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">Disrupt Radio "Libbi Gorr: Enterprise Breakfast"</div>
+                    <div class="media-title">Marketing your business on TikTok</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">ABC Radio National "The Money"</div>
+                    <div class="media-title">The TikTok Economy</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">CNN</div>
+                    <div class="media-title">Australia is taking on 'arrogant billionaire' Elon Musk over violent images on X</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">The New Daily</div>
+                    <div class="media-title">Social media continues to take Australians down the conspiratorial rabbit hole</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">news.com.au</div>
+                    <div class="media-title">12yo goes viral after pushing false 15-minute city conspiracy theory during protest</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">ABC News 'The World Today'</div>
+                    <div class="media-title">Media regulator to get powers to combat online misinformation</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">Los Angeles Magazine</div>
+                    <div class="media-title">Twitter Is Now an Ideal Setting For Bogus "Sudden-Death" Conspiracy Theory</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">NRC</div>
+                    <div class="media-title">Wie is er bang voor TikTok? Hoe een dansjes-app een geopolitieke machtsfactor werd (Who's Afraid of TikTok? How a dancing app became a geopolitical force)</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">The Guardian</div>
+                    <div class="media-title">Stepping into the mainstream: how the Herald Sun amplified conspiracy theories about Daniel Andrews' 2021 fall</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">Daily Mail</div>
+                    <div class="media-title">YouTube comments on Bill Gates videos were heavily dominated by CONSPIRACIES about COVID-19 as misinformation spread on Google's platform despite policies that led to 130,000 anti-vaccine videos being taken down</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">ABC The World Today</div>
+                    <div class="media-title">Could Elon Musk make Twitter worse?</div>
+                </li>
+
+                <li class="media-item">
+                    <div class="media-source">ABC The Money</div>
+                    <div class="media-title">What if Google packed up its search engine and went home?</div>
+                </li>
+            </ul>
+
+            <div class="contact-cta">
+                <h3>For interview requests, expert commentary, or background briefings</h3>
+                <p>Email</p>
+                <a href="mailto:j.gray@sydney.edu.au">j.gray@sydney.edu.au</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="mailto:jo@jegray.com.au">Email</a>
+                    <a href="https://twitter.com/jograycy7">Twitter</a>
+                    <a href="https://www.linkedin.com/in/jograycy7/">LinkedIn</a>
+                    <a href="https://scholar.google.com.au/citations?user=UfW7GFQAAAAJ&hl=en">Scholar</a>
+                    <a href="https://medium.com/@jograycy7">Medium</a>
+                </div>
+                <div class="copyright">© 2026 Joanne E. Gray</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

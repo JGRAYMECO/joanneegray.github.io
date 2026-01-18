@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Joanne E. Gray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --text: #e8e8e8;
+            --accent: #00ff88;
+            --muted: #888888;
+            --border: #222222;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-left {
+            font-size: 0.9rem;
+            letter-spacing: -0.01em;
+            font-weight: 500;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            padding: 10rem 0 4rem;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .content {
+            padding: 2rem 0 4rem;
+        }
+
+        .content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text);
+            margin: 3rem 0;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--accent);
+            line-height: 1.4;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin: 3rem 0 2rem;
+            color: var(--text);
+        }
+
+        ul {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        ul li {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--muted);
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .contact-cta {
+            margin: 4rem 0;
+            padding: 3rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .contact-cta p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-cta a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+
+        .contact-cta a:hover {
+            opacity: 0.7;
+        }
+
+        footer {
+            padding: 4rem 0 3rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav {
+                padding: 1rem;
+            }
+
+            .nav-right {
+                gap: 1rem;
+            }
+
+            .nav a {
+                font-size: 0.75rem;
+            }
+
+            .page-header {
+                padding: 8rem 0 3rem;
+            }
+
+            .highlight {
+                font-size: 1.25rem;
+            }
+
+            .contact-cta {
+                padding: 2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-left">Joanne E. Gray</div>
+        <div class="nav-right">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="research.html">Research</a>
+            <a href="media.html">Media</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>About</h1>
+        </div>
+
+        <div class="content">
+            <p>Digital technologies shape how we work, communicate, govern, and make decisions — yet most of these systems are complex, opaque, and difficult to interpret. AI, algorithms, VR, and automated technologies increasingly influence public life, but very few people have the time, resources, or specialist knowledge to truly understand how they operate or what they mean for their organisations and communities.</p>
+
+            <div class="highlight">
+                This is the gap I help to bridge
+            </div>
+
+            <p>As an interdisciplinary scholar working across media and communications, political economy, and law, my research examines how powerful technology companies accumulate and consolidate power, how they use or misuse it, and how that power is exercised across contemporary society—from global markets and critical infrastructure to communities and individual users.</p>
+
+            <p>My goal is simple: to empower people, governments and organisations to understand the technologies shaping our world — and to use that understanding to lead, adapt, and create resilient, future-ready communities and organisations.</p>
+
+            <h2>When you work with me you get</h2>
+
+            <ul>
+                <li>Academic rigour combined with practical relevance</li>
+                <li>Deep interdisciplinary expertise across law, policy, economics, media and communication</li>
+                <li>Clear, engaging communication for technical and non-technical audiences</li>
+                <li>Experience working with government, industry, and civil society</li>
+                <li>A trusted public voice on digital society issues</li>
+            </ul>
+
+            <div class="contact-cta">
+                <p>Contact me</p>
+                <a href="mailto:jo@jegray.com.au">jo@jegray.com.au</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="mailto:jo@jegray.com.au">Email</a>
+                    <a href="https://twitter.com/jograycy7">Twitter</a>
+                    <a href="https://www.linkedin.com/in/jograycy7/">LinkedIn</a>
+                    <a href="https://scholar.google.com.au/citations?user=UfW7GFQAAAAJ&hl=en">Scholar</a>
+                    <a href="https://medium.com/@jograycy7">Medium</a>
+                </div>
+                <div class="copyright">© 2026 Joanne E. Gray</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

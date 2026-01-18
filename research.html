@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research — Joanne E. Gray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --text: #e8e8e8;
+            --accent: #00ff88;
+            --muted: #888888;
+            --border: #222222;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-left {
+            font-size: 0.9rem;
+            letter-spacing: -0.01em;
+            font-weight: 500;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            padding: 10rem 0 4rem;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        .intro {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+        }
+
+        .content {
+            padding: 2rem 0 4rem;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin: 4rem 0 2rem;
+            color: var(--text);
+        }
+
+        h2:first-of-type {
+            margin-top: 2rem;
+        }
+
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 4rem;
+        }
+
+        .theme-item {
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            font-size: 1.05rem;
+            color: var(--text);
+            font-weight: 400;
+            transition: border-color 0.2s;
+        }
+
+        .theme-item:hover {
+            border-color: var(--accent);
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .publication-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .publication-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .publication-item:last-child {
+            border-bottom: none;
+        }
+
+        .publication-authors {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .publication-title {
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-venue {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .publication-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .publication-link:hover {
+            border-color: var(--accent);
+        }
+
+        footer {
+            padding: 4rem 0 3rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav {
+                padding: 1rem;
+            }
+
+            .nav-right {
+                gap: 1rem;
+            }
+
+            .nav a {
+                font-size: 0.75rem;
+            }
+
+            .page-header {
+                padding: 8rem 0 3rem;
+            }
+
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-left">Joanne E. Gray</div>
+        <div class="nav-right">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="research.html" class="active">Research</a>
+            <a href="media.html">Media</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Research</h1>
+            <p class="intro">My research examines how digital platforms, algorithms, and emerging technologies shape power, governance, culture, and democracy.</p>
+            <p class="intro">I focus on how law, policy, design, and economic structures interact — and on how public-interest governance can respond to concentrated digital power, online harms, and automated systems.</p>
+            <p class="intro">My work combines legal analysis, political economy, media studies, and empirical digital research, and is widely cited in academic, policy, and public debates.</p>
+        </div>
+
+        <div class="content">
+            <h2>Key themes</h2>
+            <div class="themes-grid">
+                <div class="theme-item">Big Tech</div>
+                <div class="theme-item">China and digital geopolitics</div>
+                <div class="theme-item">Digital sovereignty</div>
+                <div class="theme-item">Algorithmic recommendation systems</div>
+                <div class="theme-item">AI and automation</div>
+                <div class="theme-item">Copyright enforcement and creator economies</div>
+                <div class="theme-item">Digital media, online harms, safety and young people</div>
+            </div>
+
+            <h2>Books</h2>
+            <ul class="publication-list">
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J., Carter, M., Egliston, B.</div>
+                    <div class="publication-title">Governing Social Virtual Reality: Preparing for the Content, Conduct and Design Challenges of Immersive Social Media</div>
+                    <div class="publication-venue">Switzerland: Palgrave Macmillan, 2024</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J.</div>
+                    <div class="publication-title">Google Rules: The History and Future of Copyright Under the Influence of Google</div>
+                    <div class="publication-venue">New York: Oxford University Press, 2020</div>
+                </li>
+            </ul>
+
+            <h2>Selected journal articles</h2>
+            <ul class="publication-list">
+                <li class="publication-item">
+                    <div class="publication-authors">Cetrola, J., Gray, J., Boichak, O.</div>
+                    <div class="publication-title">From autocomplete to ChatGPT: Assessing responsibility in a new era of automated information retrieval</div>
+                    <div class="publication-venue">First Monday, 30(11), 2025</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Kaye, D., Pappalardo, K., Gray, J.</div>
+                    <div class="publication-title">In the style of: exploring industry, creator and legal implications of copying style through generative AI</div>
+                    <div class="publication-venue">Information, Communication and Society, 2025</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Burgess, J., Bartolo, L., Gray, J., et al.</div>
+                    <div class="publication-title">'Diversity' as multidisciplinary keyword for the politics of cultural recommender systems in global digital media platforms</div>
+                    <div class="publication-venue">International Journal of Cultural Studies, 2024</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J., Tang, W.</div>
+                    <div class="publication-title">The Chinese metaverse: An analysis of China's policy agenda for extended reality (XR)</div>
+                    <div class="publication-venue">Policy and Internet, 17(1), 2024</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J., Hutchinson, J., Stilinovic, M., Tjahja, N.</div>
+                    <div class="publication-title">The pursuit of 'good' Internet policy</div>
+                    <div class="publication-venue">Policy and Internet, 16(3), 480-484, 2024</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Stilinovic, M., Gray, J., Hutchinson, J.</div>
+                    <div class="publication-title">The responsibility to protect online: Lessons from R2P and the politics of Western-Centricity in online harms regulation</div>
+                    <div class="publication-venue">Policy and Internet, 16(2), 339-346, 2024</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gillett, R., Gray, J., Kaye, D.</div>
+                    <div class="publication-title">'Just a little hack': Investigating cultures of content moderation circumvention by Facebook users</div>
+                    <div class="publication-venue">New Media and Society, 2023</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Wang, Y., Gray, J.</div>
+                    <div class="publication-title">China's evolving stance against tech monopolies: A moment of international alignment in an era of digital sovereignty</div>
+                    <div class="publication-venue">Media International Australia, 185(1), 79-92, 2022</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Ha, L., Graham, T., Gray, J.</div>
+                    <div class="publication-title">Where conspiracy theories flourish: A study of YouTube comments and Bill Gates conspiracy theories</div>
+                    <div class="publication-venue">Harvard Kennedy School Misinformation Review, 3(5), 2022</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J., Witt, A.</div>
+                    <div class="publication-title">A feminist data ethics of care for machine learning: The what, why, who and how</div>
+                    <div class="publication-venue">First Monday, 26(12), 2021</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Kaye, D., Gray, J.</div>
+                    <div class="publication-title">Copyright Gossip: Exploring Copyright Opinions, Theories, and Strategies on YouTube</div>
+                    <div class="publication-venue">Social Media + Society, 7(3), 2021</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J.</div>
+                    <div class="publication-title">The geopolitics of 'platforms': The tiktok challenge</div>
+                    <div class="publication-venue">Internet Policy Review, 10(2), 2021</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Matamoros-Fernandez, A., Gray, J., Bartolo, L., Burgess, J., Suzor, N.</div>
+                    <div class="publication-title">What's "Up Next"? Investigating Algorithmic Recommendations on YouTube Across Issues and Over Time</div>
+                    <div class="publication-venue">Media and Communication, 9(4), 234-249, 2021</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Foong, C., Gray, J.</div>
+                    <div class="publication-title">From Little Things Big Things Grow: Australia's Evolving Copyright Site-Blocking Regime</div>
+                    <div class="publication-venue">Australian Business Law Review, 48(4), 352-366, 2020</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J., Suzor, N.</div>
+                    <div class="publication-title">Playing with machines: Using machine learning to understand automated copyright enforcement at scale</div>
+                    <div class="publication-venue">Big Data & Society, 7(1), 2020</div>
+                </li>
+            </ul>
+
+            <h2>Op-eds & policy submissions</h2>
+            <ul class="publication-list">
+                <li class="publication-item">
+                    <div class="publication-authors">Page Jeffery, C., Gray, J.</div>
+                    <div class="publication-title">YouTube hosts a lot of garbage - but the government is right to let kids keep watching it</div>
+                    <div class="publication-venue">The Conversation, 2025</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J.</div>
+                    <div class="publication-title">OpenAI's board is facing backlash for firing CEO Sam Altman - but it's good it had the power to</div>
+                    <div class="publication-venue">The Conversation, 2023</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J., Wang, Y.</div>
+                    <div class="publication-title">China's big tech problem: even in a state-managed economy, digital companies grow too powerful</div>
+                    <div class="publication-venue">The Conversation, 2022</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J., Foong, C.</div>
+                    <div class="publication-title">Publishers vs the Internet Archive: why the world's biggest online library is in court over digital book lending</div>
+                    <div class="publication-venue">The Conversation, 2022</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Gray, J.</div>
+                    <div class="publication-title">TikTok and geopolitics: how 'digital nationalism' threatens to entrench big tech</div>
+                    <div class="publication-venue">The Conversation, 2021</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Matamoros-Fernandez, A., Gray, J.</div>
+                    <div class="publication-title">Don't just blame YouTube's algorithms for 'radicalisation'. Humans also play a part</div>
+                    <div class="publication-venue">The Conversation, 2019</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Flew, T., Humphry, J., Gray, J., et al.</div>
+                    <div class="publication-title">Submission to the Joint Select Committee on Social Media and Australian Society</div>
+                    <div class="publication-venue">University of Sydney, 2024</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Flew, T., Chesher, C., Hutchinson, J., et al.</div>
+                    <div class="publication-title">Safe and Responsible AI in Australia: Submission Paper</div>
+                    <div class="publication-venue">University of Sydney, 2023</div>
+                </li>
+                <li class="publication-item">
+                    <div class="publication-authors">Foong, C., Gray, J.</div>
+                    <div class="publication-title">Submission in response to the Australian Government draft copyright reform legislation Copyright Amendment (Access Reforms) Bill 2021</div>
+                    <div class="publication-venue">2022</div>
+                </li>
+            </ul>
+
+            <div style="margin-top: 3rem; padding: 2rem; border: 1px solid var(--border); text-align: center;">
+                <p style="color: var(--muted); margin-bottom: 1rem;">For a complete list of publications</p>
+                <a href="https://scholar.google.com.au/citations?user=UfW7GFQAAAAJ&hl=en" style="color: var(--accent); text-decoration: none; font-weight: 500; border-bottom: 2px solid var(--accent); padding-bottom: 2px;">View Google Scholar profile</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="mailto:jo@jegray.com.au">Email</a>
+                    <a href="https://twitter.com/jograycy7">Twitter</a>
+                    <a href="https://www.linkedin.com/in/jograycy7/">LinkedIn</a>
+                    <a href="https://scholar.google.com.au/citations?user=UfW7GFQAAAAJ&hl=en">Scholar</a>
+                    <a href="https://medium.com/@jograycy7">Medium</a>
+                </div>
+                <div class="copyright">© 2026 Joanne E. Gray</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
